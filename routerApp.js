@@ -19,7 +19,7 @@ app.use("/welcome", welcome);
 
 app.use("/breedSelection", breedSelection);  
 app.use("/", (request, response) => {
-   response.send("/ in routerApp.js ");
+   response.redirect("/welcome");
  });
 
 console.log(`Server listening on port ${portNumber}`)
