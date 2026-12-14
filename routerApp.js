@@ -29,18 +29,12 @@ app.use("/", (request, response) => {
 
 console.log(`Server listening on port ${portNumber}`)
 const homeURL = `http://localhost:${portNumber}`;
-console.log(homeURL);
-
 /* buildings URLs */
 const welcomeURL = `${homeURL}/welcome`;
 //const buildingsIribeURL = `${homeURL}/buildings/iribe`;
 console.log(welcomeURL);
 //console.log(buildingsIribeURL);
 
-/* dorms URLs */
-const breedURL = `${homeURL}/breedSelection`;
-//const dormsLaPlataURL = `${homeURL}/dorms/laplata`;
-console.log(breedURL);
-//console.log(dormsLaPlataURL);
+
 
 app.listen(portNumber);
