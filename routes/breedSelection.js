@@ -21,47 +21,87 @@ const favDogSchema = new mongoose.Schema({
          }
       });
 
-      const favDog = mongoose.model("User", favDogSchema);
+const favDog = mongoose.model("User", favDogSchema);
+
+
+
+function parseBreedFromUrl(imageUrl) {
+    const match = imageUrl.match(/\/breeds\/([^/]+)\//);
+    if (!match) {
+        return { value: "unknown", label: "Unknown Breed" };
+    }
+
+    const rawBreed = match[1];
+    const label = rawBreed
+        .split("-")
+        .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+        .join(" ");
+
+    return { value: rawBreed, label };
+}
+
+async function fetchTenRandomDogs() {
+    const res = await fetch("https://dog.ceo/api/breeds/image/random/10");
+    const data = await res.json();
+    const urls = Array.isArray(data.message) ? data.message : [];
+
+    return urls.map((imageUrl, idx) => {
+        const { value, label } = parseBreedFromUrl(imageUrl);
+        return {
+            id: `dog-${idx + 1}`,
+            imageUrl,
+            value,
+            label
+        };
+    });
+}
+
+
 
 // http://localhost:3000/dorms
-router.get("/", (request, response) => {
-    const userName= request.query.userName || "Guest";
-     response.render("breedSelection",{ userName, favBreed: ""})
+router.get("/", async (request, response) => {
+    try {
+        const userName = request.query.userName || "Guest";
+        const dogs = await fetchTenRandomDogs();
+        response.render("breedSelection", { userName, dogs });
+    } catch (err) {
+        console.error("Failed to fetch random dogs:", err);
+        response.status(500).send("Could not load random dog photos");
+    }
 });
 
 //http://localhost:3000/dorms/laplata
 router.post("/", async (request, response) => {
+    try {
+        const userName = request.body.userName || "Guest";
+        const breed = request.body.selectedDogs;
 
-    try{
-        const breed= request.body.selectedDogs;
-         await favDog.create({
-          owner: request.body.userName,
-         favBreed: breed
-      });
-    
-    response.redirect(`/breedSelection/saved/${encodeURIComponent(breed)}`)
-}catch (err){
-console.error(err);
-response.status(500).send("Failed to save fav breed")
+        await favDog.create({
+            owner: userName,
+            favBreed: breed
+        });
 
+        response.redirect(`/breedSelection/saved/${encodeURIComponent(breed)}?userName=${encodeURIComponent(userName)}`);
+    } catch (err) {
+        console.error(err);
+        response.status(500).send("Failed to save fav breed");
     }
 });
 
 router.get("/saved/:breed", async (request, response) => {
-try{
-    const breed= request.params.breed;
-    const entry= await favDog.findOne({favBreed: breed})
-     response.render("savedFavBreed",{ 
-        userName: entry? entry.owner: (request.query.userName|| "Guest"), 
-        favBreed: entry? entry.favBreed: breed
-    });
+    try {
+        const breed = request.params.breed;
+        const userName = request.query.userName || "Guest";
+        const entry = await favDog.findOne({ owner: userName, favBreed: breed });
 
-}catch (err){
-console.error(err);
-response.status(500).send("Failed to load saved breed")
-
+        response.render("savedFavBreed", {
+            userName: entry ? entry.owner : userName,
+            favBreed: entry ? entry.favBreed : breed
+        });
+    } catch (err) {
+        console.error(err);
+        response.status(500).send("Failed to load saved breed");
     }
-    
 });
 
 module.exports = router;

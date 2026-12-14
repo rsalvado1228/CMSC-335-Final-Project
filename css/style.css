@@ -3,11 +3,16 @@ html {
     margin: 0;
 }
 
+
+
 body {
     height: 100%;
     margin: 0;
     background-color: white;
+    color: #111827;
+    font-family: "Edu VIC WA NT Hand", cursive;
     font-size: 16px;
+    word-spacing: 0.25rem;
 }
 
 .tag-scene {

@@ -1,7 +1,17 @@
 body {
   background-image: url("https://t3.ftcdn.net/jpg/01/96/83/20/360_F_196832044_ISa3G24W2dmiW5X94hJq59Cs8uHat8I1.jpg");
-  font-family: Arial, sans-serif;
+  height: 100%;
+  margin: 0;
+  background-color: white;
+  color: #111827;
+  font-family: "Edu VIC WA NT Hand", cursive;
+  font-size: 16px;
+  word-spacing: 0.25rem;
 }
+
+
+
+
 
 
 .header-box {
@@ -25,33 +35,62 @@ body {
 }
 
 .grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(170px, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
   width: 100%;
-  text-align: center;
+  box-sizing: border-box;
+  margin-top: 2rem;
 }
 
 .card {
-  display: inline-block;
-  vertical-align: top;
-  width: 17%;
-  margin: 0 1% 1.5rem 1%;
-  margin-top: 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+  box-sizing: border-box;
+  padding-bottom: 0.75rem;
   text-align: center;
-  font-size: 1.5rem;
-  background-color: white;
-  border: 3px solid black;
+  font-size: 1.2rem;
+  color: #111827;
+  background-color: #ffffff;
+  border: 3px solid #000000;
 }
 
 .box {
   width: 100%;
   height: 200px;
-  border: 3px solid black;
+  flex-shrink: 0;
+  border-bottom: 3px solid #000000;
   background-color: #d16262;
   margin-bottom: 0.5rem;
+  overflow: hidden;
 }
 
-input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
+.box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.6rem;
+  padding: 0 0.4rem 0.35rem 0.4rem;
+  font-size: 1.1rem;
+  color: #111827;
+}
+
+input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  margin: 0;
 }
 
 button[type="submit"]{
