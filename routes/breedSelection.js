@@ -2,9 +2,9 @@ const express = require('express');
 const router = express.Router();
 const mongoose = require("mongoose");
 const path= require("path");
-require("dotenv").config({
+/*require("dotenv").config({
    path: path.resolve(__dirname, "../credentialsDontPost/.env"),
-});
+});*/
 
 mongoose.connect(process.env.MONGO_CONNECTION_STRING)
 .then(()=> console.log("Connected to Mongo"))
