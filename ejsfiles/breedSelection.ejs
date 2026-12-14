@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Dogs</title>
+  <link rel="stylesheet" href="/style2.css">
+</head>
+
+<body>
+
+  <div class="header-box">
+    <h1>Welcome to the Dog Breed Selection <%= userName %> </h1>
+    <p>Select your favorite dog breed from the choices below</p>
+  </div>
+
+  <form action="/breedSelection" method="POST">
+    <input type="hidden" name="userName" value="<%= userName %>">
+    <div class="grid">
+
+      <div class="card">
+        <div class="box"></div>
+        <label for="dog-1">Dog 1</label>
+        <input type="radio" id="dog-1" name="selectedDogs" value="dog-1">
+      </div>
+
+      <div class="card">
+        <div class="box"></div>
+        <label for="dog-2">Dog 2</label>
+        <input type="radio" id="dog-2" name="selectedDogs" value="dog-2">
+      </div>
+
+      <div class="card">
+        <div class="box"></div>
+        <label for="dog-3">Dog 3</label>
+        <input type="radio" id="dog-3" name="selectedDogs" value="dog-3">
+      </div>
+
+      <div class="card">
+        <div class="box"></div>
+        <label for="dog-4">Dog 4</label>
+        <input type="radio" id="dog-4" name="selectedDogs" value="dog-4">
+      </div>
+
+      <div class="card">
+        <div class="box"></div>
+        <label for="dog-5">Dog 5</label>
+        <input type="radio" id="dog-5" name="selectedDogs" value="dog-5">
+      </div>
+
+      <div class="card">
+        <div class="box"></div>
+        <label for="dog-6">Dog 6</label>
+        <input type="radio" id="dog-6" name="selectedDogs" value="dog-6">
+      </div>
+
+      <div class="card">
+        <div class="box"></div>
+        <label for="dog-7">Dog 7</label>
+        <input type="radio" id="dog-7" name="selectedDogs" value="dog-7">
+      </div>
+
+      <div class="card">
+        <div class="box"></div>
+        <label for="dog-8">Dog 8</label>
+        <input type="radio" id="dog-8" name="selectedDogs" value="dog-8">
+      </div>
+
+      <div class="card">
+        <div class="box"></div>
+        <label for="dog-9">Dog 9</label>
+        <input type="radio" id="dog-9" name="selectedDogs" value="dog-9">
+      </div>
+
+      <div class="card">
+        <div class="box"></div>
+        <label for="dog-10">Dog 10</label>
+        <input type="radio" id="dog-10" name="selectedDogs" value="dog-10">
+      </div>
+
+    </div>
+
+    <div class="submit-box">
+      <button type="submit">Submit Favorites</button>
+    </div>
+  </form>
+
+</body>
+</html>

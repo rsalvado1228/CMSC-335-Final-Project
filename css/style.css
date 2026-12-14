@@ -1,0 +1,66 @@
+html {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    height: 100%;
+    margin: 0;
+    background-color: white;
+    font-size: 16px;
+}
+
+.tag-scene {
+    position: relative;
+    width: 80%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding-top: 8%;
+    font-size: 2.2vw;
+}
+
+.dog-tag-img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+h1 {
+    position: absolute;
+    top: 4%;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    text-align: center;
+    font-size: 1.5em;
+}
+
+form {
+    position: absolute;
+    top: 46%;
+    left: 22%;
+    margin: 0;
+    font-size: 1.2em;
+}
+
+input {
+    font-size: 0.85em;
+    background-color: lightgray;
+    padding: 4px 8px;
+    border: 1px solid #555555;
+    width: 12em;
+}
+
+button {
+    display: block;
+    margin-top: 1.2em;
+    margin-bottom: 0;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 0.85em;
+    background-color: lightgray;
+    color: #111111;
+    padding: 4px 12px;
+    border: 1px solid #555555;
+    cursor: pointer;
+}

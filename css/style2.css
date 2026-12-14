@@ -1,0 +1,69 @@
+body {
+  background-image: url("https://t3.ftcdn.net/jpg/01/96/83/20/360_F_196832044_ISa3G24W2dmiW5X94hJq59Cs8uHat8I1.jpg");
+  font-family: Arial, sans-serif;
+}
+
+
+.header-box {
+  width: 100%;
+  margin: 0 auto 0rem auto;
+  padding: 1rem 1.25rem;
+  background-color: white;
+  border: 4px solid black;
+  text-align: left;
+}
+
+.header-box h1 {
+  font-size: 2rem;
+  color: #111827;
+  margin-bottom: 0.35rem;
+}
+
+.header-box p {
+  font-size: 1.1rem;
+  color: #4b5563;
+}
+
+.grid {
+  width: 100%;
+  text-align: center;
+}
+
+.card {
+  display: inline-block;
+  vertical-align: top;
+  width: 17%;
+  margin: 0 1% 1.5rem 1%;
+  margin-top: 4rem;
+  text-align: center;
+  font-size: 1.5rem;
+  background-color: white;
+  border: 3px solid black;
+}
+
+.box {
+  width: 100%;
+  height: 200px;
+  border: 3px solid black;
+  background-color: #d16262;
+  margin-bottom: 0.5rem;
+}
+
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+}
+
+button[type="submit"]{
+
+    display: block;
+    margin-top: 1.5rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 12px 28px;
+    font-size: 1.4rem;
+    background-color: white;
+    border: 3px solid black;
+
+
+}
